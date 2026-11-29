@@ -46,6 +46,13 @@ test.describe("Goshikq website", () => {
     await expect(page.locator('a[href="https://pypi.org/project/goshikq-ai/1.0.1/"]')).not.toHaveCount(0);
     await expect(page.locator('a[href="https://www.npmjs.com/package/@goshikq/sdk/v/1.0.1"]')).not.toHaveCount(0);
     await expect(page.locator('a[href*="crates.io"]')).toHaveCount(0);
+    const html = await page.content();
+    expect(html).not.toContain("not on PyPI yet");
+    expect(html).not.toContain("not on npm yet");
+    expect(html).not.toContain("Install a built wheel, then run this file");
+    expect(html).not.toContain("Nothing is published to PyPI or npm");
+    expect(html).toContain("pip install goshikq-ai==1.0.1");
+    expect(html).toContain("npm install @goshikq/sdk@1.0.1");
   });
 
   test("install tabs, copy, and keyboard selection", async ({ page, context }) => {
@@ -61,11 +68,24 @@ test.describe("Goshikq website", () => {
     const python = page.getByRole("radio", { name: "Python" });
     const typescript = page.getByRole("radio", { name: "TypeScript / JavaScript" });
     await expect(python).toBeChecked();
+    const html = await page.content();
+    expect(html).not.toContain("not on PyPI yet");
+    expect(html).not.toContain("not on npm yet");
+    expect(html).not.toContain("Install a built wheel, then run this file");
+    expect(html).toContain("pip install goshikq-ai==1.0.1");
+    expect(html).toContain("npm install @goshikq/sdk@1.0.1");
     await expect(page.getByText("pip install goshikq-ai==1.0.1").first()).toBeVisible();
     const pythonCopy = page.locator(".panel-python [data-copy]").first();
     await pythonCopy.click();
     await expect(pythonCopy).toHaveText("Copied");
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("pip install goshikq-ai==1.0.1");
+    const pythonExampleCopy = page.locator(".panel-python [data-copy]").nth(1);
+    await pythonExampleCopy.click();
+    await expect(pythonExampleCopy).toHaveText("Copied");
+    const pythonExample = await page.evaluate(() => navigator.clipboard.readText());
+    expect(pythonExample).toContain("pip install goshikq-ai==1.0.1");
+    expect(pythonExample).not.toContain("not on PyPI");
+    expect(pythonExample).toContain("GOSHIKQ_RUNTIME_URL");
     await python.focus();
     await page.keyboard.press("ArrowDown");
     await expect(typescript).toBeChecked();
@@ -75,6 +95,13 @@ test.describe("Goshikq website", () => {
     await typescriptCopy.click();
     await expect(typescriptCopy).toHaveText("Copied");
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("npm install @goshikq/sdk@1.0.1");
+    const typescriptExampleCopy = page.locator(".panel-typescript [data-copy]").nth(1);
+    await typescriptExampleCopy.click();
+    await expect(typescriptExampleCopy).toHaveText("Copied");
+    const typescriptExample = await page.evaluate(() => navigator.clipboard.readText());
+    expect(typescriptExample).toContain("npm install @goshikq/sdk@1.0.1");
+    expect(typescriptExample).not.toContain("not on npm");
+    expect(typescriptExample).toContain("GOSHIKQ_RUNTIME_URL");
     await windows.check();
     await expect(page.getByText("goshikq-install.ps1 -Version v1.0.1").first()).toBeVisible();
     await expect(page.getByText("npm install @goshikq/sdk@1.0.1").first()).toBeHidden();

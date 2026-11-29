@@ -1,6 +1,6 @@
 /**
  * Standalone Node.js example. ESM only. Node.js 20+.
- * Install @goshikq/sdk first. That package is not on npm yet.
+ * Install the published package with npm install @goshikq/sdk@1.0.1.
  * The runtime must already be healthy at GOSHIKQ_RUNTIME_URL.
  */
 import { z } from "zod";

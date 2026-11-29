@@ -1,6 +1,6 @@
 # Upgrade and migration
 
-Goshikq `v1.0.0` is the published GitHub Release (commit `83bc8e71edf46a20986f2380309e3d74d0ff3ab9`). `v1.0.0-rc.1` is superseded because it shipped `jsonwebtoken` 9.3.1. `v1.0.0-rc.2` remains published. Install `v1.0.0` for new machines.
+Goshikq `v1.0.1` is the published GitHub Release (tag commit `0de6528dd8f7f8ee64071332122db3bf0cfb8598`). `v1.0.0` remains published (commit `83bc8e71edf46a20986f2380309e3d74d0ff3ab9`). `v1.0.0-rc.1` is superseded because it shipped `jsonwebtoken` 9.3.1. `v1.0.0-rc.2` remains published. Install `v1.0.1` for new machines.
 
 ## Database
 
@@ -26,13 +26,17 @@ New in v0.9.1 (all optional except when `GOSHIKQ_AUTH_MODE=oidc`):
 
 ## SDKs
 
-Install from a built wheel/tarball, not an editable checkout, when validating a release:
+The published packages are `goshikq-ai` 1.0.1 and `@goshikq/sdk` 1.0.1. An SDK install does not start the runtime.
+
+```bash
+pip install goshikq-ai==1.0.1
+npm install @goshikq/sdk@1.0.1
+```
+
+A source checkout can still build a local wheel or tarball when validating that checkout. That local file is not a substitute for the published 1.0.1 packages:
 
 ```bash
 python -m build --wheel sdk/python
 pip install dist/goshikq_ai-*.whl
 bun pm pack   # in sdk/typescript
-bun add ./goshikq-sdk-1.0.0.tgz
 ```
-
-Nothing is published to PyPI or npm in this milestone.

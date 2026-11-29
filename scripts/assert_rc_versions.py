@@ -151,6 +151,36 @@ def check_release_status_and_download_links() -> None:
     check("pip install goshikq-ai==1.0.1" in getting, "getting-started must show the PyPI command")
     check("npm install @goshikq/sdk@1.0.1" in getting, "getting-started must show the npm command")
 
+    obsolete = (
+        "not on PyPI yet",
+        "not on npm yet",
+        "They are not on PyPI or npm",
+        "Nothing is published to PyPI or npm",
+        "Install a built wheel, then run this file",
+    )
+    current_copy = {
+        "examples/quickstart/sdk_hello.py": ROOT / "examples" / "quickstart" / "sdk_hello.py",
+        "examples/quickstart/hello.mjs": ROOT / "examples" / "quickstart" / "hello.mjs",
+        "docs/guides/upgrade.md": ROOT / "docs" / "guides" / "upgrade.md",
+        "scripts/package_release.py": ROOT / "scripts" / "package_release.py",
+    }
+    for label, path in current_copy.items():
+        text = read(path)
+        for phrase in obsolete:
+            check(phrase not in text, f"{label} must not say {phrase!r}")
+    py_example = read(current_copy["examples/quickstart/sdk_hello.py"])
+    ts_example = read(current_copy["examples/quickstart/hello.mjs"])
+    check("pip install goshikq-ai==1.0.1" in py_example, "sdk_hello.py must show the published PyPI command")
+    check("GOSHIKQ_RUNTIME_URL" in py_example, "sdk_hello.py must keep the runtime prerequisite")
+    check("npm install @goshikq/sdk@1.0.1" in ts_example, "hello.mjs must show the published npm command")
+    check("GOSHIKQ_RUNTIME_URL" in ts_example, "hello.mjs must keep the runtime prerequisite")
+    upgrade = read(current_copy["docs/guides/upgrade.md"])
+    check("pip install goshikq-ai==1.0.1" in upgrade, "upgrade guide must show the published PyPI command")
+    check("npm install @goshikq/sdk@1.0.1" in upgrade, "upgrade guide must show the published npm command")
+    archive = read(current_copy["scripts/package_release.py"])
+    check("pip install goshikq-ai==1.0.1" in archive, "release archive text must show the published PyPI command")
+    check("npm install @goshikq/sdk@1.0.1" in archive, "release archive text must show the published npm command")
+
     changelog = read(ROOT / "CHANGELOG.md")
     check("v1.0.0 — stable GitHub Release" in changelog, "CHANGELOG.md must record v1.0.0 as the stable release")
     check("v1.0.0-rc.2 — GitHub prerelease" in changelog, "CHANGELOG.md must record rc.2 as a GitHub prerelease")
