@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
-"""Require stable package versions and the published v1.0.0 GitHub Release.
+"""Require published v1.0.1 install targets and unchanged installer-script defaults.
 
-The published GitHub Release and website stay on stable `1.0.0`.
-The workspace version is `1.0.1` so a future v1.0.1 release build reports that version.
-Do not point public downloads at v1.0.1 until that release and its SHA256SUMS exist.
-The Python and TypeScript SDKs prepared on this branch are `1.0.1` and are not on PyPI or npm.
-Public downloads point at the stable GitHub Release. rc.1 and rc.2 stay published.
+Public downloads, PyPI, and npm point at 1.0.1. The checksum-pinned installer
+scripts still default to v1.0.0 when no version is passed. rc.1 and rc.2 stay published.
 """
 
 from __future__ import annotations
@@ -20,15 +17,15 @@ CARGO = "1.0.1"
 NPM = "1.0.0"
 SDK_NPM = "1.0.1"
 PY = "1.0.1"
-PUBLIC_TAG = "v1.0.0"
-PUBLIC_COMMIT = "83bc8e71edf46a20986f2380309e3d74d0ff3ab9"
+PUBLIC_TAG = "v1.0.1"
+PUBLIC_COMMIT = "0de6528dd8f7f8ee64071332122db3bf0cfb8598"
 PUBLIC_HASHES = {
-    "goshikq-1.0.0-linux-amd64.tar.gz": "40ecd97e8bb1cab931b718b78be5bdc6cd26e6021a5ef1a1d275f4ca98cf1da9",
-    "goshikq-1.0.0-linux-arm64.tar.gz": "4fe8798dde81b013edbae659b38865ce5bfbc8de3f761e15b0ffad58aed8fd49",
-    "goshikq-1.0.0-macos-amd64.tar.gz": "6900504350b5ee9848729b3371a11af00d5a9733d68c39635322006c14be1f1c",
-    "goshikq-1.0.0-macos-arm64.tar.gz": "459d2044f28d076f167ead1e58077027b207f1a4bda2112caf235614c52ecdc4",
-    "goshikq-1.0.0-windows-amd64.zip": "526f0c19594112446a0d8c6d531216501a0ad81d55b26fb7e93ac80d228dd907",
-    "goshikq-1.0.0-windows-arm64.zip": "4107cd9ef42a3f5fb51bd86a09ccba4cbde157c8f60c4858cb695f23123814ea",
+    "goshikq-1.0.1-linux-amd64.tar.gz": "71fab88cd1dc944cd8ca43e9ed91f4340cf7a112101ca5def5c4d9335e638bae",
+    "goshikq-1.0.1-linux-arm64.tar.gz": "e767393b5a6b22bfeda3d2ddd7210371e4f6a769c69adf3ece4ac72996e54c5f",
+    "goshikq-1.0.1-macos-amd64.tar.gz": "3cb7b7609f02acff79330711f78aba7b5500befa058fc92d3cf5be3cbd5f566b",
+    "goshikq-1.0.1-macos-arm64.tar.gz": "99f8f48121351b5bfe95a051aa68dfcc69d1874493d6c54a710ba4564b69a199",
+    "goshikq-1.0.1-windows-amd64.zip": "63aeedf505f592f1c3bbcbbbc4a61c2880403a53f07301ddd475a22d50c551c8",
+    "goshikq-1.0.1-windows-arm64.zip": "211568f7303d3e044df8fcdc5847eb9eb727f771f58ec7feb2facf0d28fa5fb5",
 }
 
 errors: list[str] = []
@@ -58,50 +55,56 @@ def json_version(path: Path) -> str:
 
 
 def check_release_status_and_download_links() -> None:
-    """Fail CI if public status or download URLs drift from published v1.0.0."""
+    """Fail CI if public status or download URLs drift from published v1.0.1."""
     readme = read(ROOT / "README.md")
     check(
         f"releases/tag/{PUBLIC_TAG}" in readme,
-        "README.md must link the published v1.0.0 GitHub Release",
+        "README.md must link the published v1.0.1 GitHub Release",
     )
     check(
         "**Status:** GitHub **stable** release" in readme and PUBLIC_COMMIT in readme,
-        "README.md status line must identify v1.0.0 and its source commit",
+        "README.md status line must identify v1.0.1 and its tag commit",
     )
-    check("Latest Stable Release: v1.0.0" in readme, "README.md must lead with Latest Stable Release: v1.0.0")
+    check("Latest Stable Release: v1.0.1" in readme, "README.md must lead with Latest Stable Release: v1.0.1")
     check("0.1.0-alpha" not in readme, "README.md must not advertise 0.1.0-alpha")
     check("Current release: v1.0.0-rc.2" not in readme, "README.md must not name rc.2 as the current release")
-    check("There is **no** PyPI, npm, or crates.io package" in readme, "README.md must deny registry packages")
+    check("pip install goshikq-ai==1.0.1" in readme, "README.md must show the PyPI install command")
+    check("npm install @goshikq/sdk@1.0.1" in readme, "README.md must show the npm install command")
+    check("https://pypi.org/project/goshikq-ai/1.0.1/" in readme, "README.md must link goshikq-ai 1.0.1")
+    check(
+        "https://www.npmjs.com/package/@goshikq/sdk/v/1.0.1" in readme,
+        "README.md must link the version-specific npm page",
+    )
+    check("Rust crates are not on crates.io" in readme, "README.md must keep crates.io unpublished")
     check("Windows ARM64 is experimental" in readme, "README.md must keep Windows ARM64 experimental")
     check("superseded" in readme, "README.md must mark v1.0.0-rc.1 as superseded")
     check("jsonwebtoken" in readme, "README.md must explain the JWT reason rc.1 is superseded")
     check("v1.0.0-rc.2" in readme, "README.md must keep the published rc.2 release in history")
-    check("pypi.org/project" not in readme, "README.md must not link a PyPI project page")
 
     security = read(ROOT / "SECURITY.md")
     check(
-        "Current supported stable version: v1.0.0." in security,
-        "SECURITY.md must name v1.0.0 as the supported stable version",
+        "Current supported stable version: v1.0.1." in security,
+        "SECURITY.md must name v1.0.1 as the supported stable version",
     )
     check(
-        "latest public GitHub Release is stable `v1.0.0`" in security,
-        "SECURITY.md must identify v1.0.0 as the latest public release",
+        "latest public GitHub Release is stable `v1.0.1`" in security,
+        "SECURITY.md must identify v1.0.1 as the latest public release",
     )
     check("historical prereleases" in security, "SECURITY.md must classify rc.1 and rc.2 as historical")
     check("superseded" in security, "SECURITY.md must mark v1.0.0-rc.1 as superseded")
     check("v1.0.0-rc.2" in security, "SECURITY.md must keep rc.2 published")
 
     site = read(ROOT / "apps" / "website" / "src" / "lib" / "site.ts")
-    check('version: "1.0.0"' in site, "website SITE.version must be 1.0.0")
-    check('pythonVersion: "1.0.0"' in site, "website SITE.pythonVersion must stay on published stable 1.0.0")
-    check('tsVersion: "1.0.0"' in site, "website SITE.tsVersion must stay on published stable 1.0.0")
+    check('version: "1.0.1"' in site, "website SITE.version must be 1.0.1")
+    check('pythonVersion: "1.0.1"' in site, "website SITE.pythonVersion must be the published 1.0.1 package")
+    check('tsVersion: "1.0.1"' in site, "website SITE.tsVersion must be the published 1.0.1 package")
     check(
         f"releases/tag/{PUBLIC_TAG}" in site,
-        "website public download links must point at published v1.0.0",
+        "website public download links must point at published v1.0.1",
     )
     check(
         f"releases/download/{PUBLIC_TAG}" in site,
-        "website asset base must be releases/download/v1.0.0",
+        "website asset base must be releases/download/v1.0.1",
     )
     check(
         "releases/download/v1.0.0-rc.1" not in site,
@@ -115,7 +118,7 @@ def check_release_status_and_download_links() -> None:
     check("pypi.org/project" not in site, "website SITE must not claim a PyPI URL")
 
     download = read(ROOT / "apps" / "website" / "src" / "pages" / "download.astro")
-    check(PUBLIC_COMMIT in download, "download page must name the v1.0.0 source commit")
+    check(PUBLIC_COMMIT in download, "download page must name the v1.0.1 tag commit")
     check("Windows ARM64 is experimental" in download, "download page must keep Windows ARM64 experimental")
     check("stable GitHub Release" in download, "download page must identify the stable release")
     check("superseded" in download, "download page must mark rc.1 as superseded")
@@ -126,7 +129,7 @@ def check_release_status_and_download_links() -> None:
         check(name in download, f"download page must list {name}")
         check(digest in download, f"download page must list SHA256 for {name}")
     check("SHA256SUMS" in download, "download page must link SHA256SUMS")
-    check("goshikq-1.0.0.spdx.json" in download, "download page must link the SPDX SBOM")
+    check("goshikq-1.0.1.spdx.json" in download, "download page must link the SPDX SBOM")
     check("license-inventory.md" in download, "download page must link the license inventory")
     check("artifact-manifest.json" in download, "download page must link the provenance manifest")
 
@@ -142,15 +145,17 @@ def check_release_status_and_download_links() -> None:
 
     getting = read(ROOT / "apps" / "website" / "src" / "content" / "docs" / "docs" / "getting-started.mdx")
     check(
-        "releases/tag/v1.0.0" in getting,
-        "getting-started must link published v1.0.0",
+        "releases/tag/v1.0.1" in getting,
+        "getting-started must link published v1.0.1",
     )
-    check("not on PyPI or npm" in getting, "getting-started must deny PyPI/npm packages")
+    check("pip install goshikq-ai==1.0.1" in getting, "getting-started must show the PyPI command")
+    check("npm install @goshikq/sdk@1.0.1" in getting, "getting-started must show the npm command")
 
     changelog = read(ROOT / "CHANGELOG.md")
     check("v1.0.0 — stable GitHub Release" in changelog, "CHANGELOG.md must record v1.0.0 as the stable release")
     check("v1.0.0-rc.2 — GitHub prerelease" in changelog, "CHANGELOG.md must record rc.2 as a GitHub prerelease")
-    check(PUBLIC_COMMIT in changelog, "CHANGELOG.md must name the v1.0.0 commit")
+    check(PUBLIC_COMMIT in changelog, "CHANGELOG.md must name the v1.0.1 tag commit")
+    check("pip install goshikq-ai==1.0.1" in changelog, "CHANGELOG.md must record the PyPI install command")
 
 
 def main() -> int:

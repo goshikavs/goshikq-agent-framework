@@ -7,7 +7,7 @@ import { withBase } from "../lib/site";
   <section class="hero wrap prose">
     <p class="kicker">Quickstart</p>
     <h1>Hello, verified</h1>
-    <p class="lede">No OpenAI or Anthropic key is required. Install the v1.0.0 runtime, start it, then run hello-agent. The example must print <code>verification: VERIFIED</code>.</p>
+    <p class="lede">No OpenAI or Anthropic key is required. Install the v1.0.1 runtime, start it, then run hello-agent. An SDK package does not start the server. The example must print <code>verification: VERIFIED</code>. <code>COMPLETED</code> alone is not that result.</p>
     <InstallJourney />
     <h2>What the agent checks</h2>
     <p>hello-agent stores a greeting and the goal reads that snapshot. If the model only says Ada was greeted and never calls <code>record_greeting</code>, verification does not pass.</p>

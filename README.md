@@ -4,9 +4,11 @@ Goshikq is an open-source AI agent framework with a Rust runtime for durable exe
 
 **Build Agents. Verify Outcomes.**
 
-**Latest Stable Release: v1.0.0**
+**Latest Stable Release: v1.0.1**
 
-- [Official v1.0.0 GitHub Release](https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.0)
+- [Official v1.0.1 GitHub Release](https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.1)
+- [Python SDK on PyPI](https://pypi.org/project/goshikq-ai/1.0.1/)
+- [TypeScript SDK on npm](https://www.npmjs.com/package/@goshikq/sdk/v/1.0.1)
 - [Documentation](https://goshikavs.github.io/goshikq-agent-framework/)
 - [Stable downloads](https://goshikavs.github.io/goshikq-agent-framework/download/)
 - [Five-minute quickstart](https://goshikavs.github.io/goshikq-agent-framework/quickstart/)
@@ -16,7 +18,7 @@ Goshikq is an open-source AI agent framework with a Rust runtime for durable exe
 - [Security policy](SECURITY.md)
 - [Contribution guidelines](CONTRIBUTING.md)
 
-**Status:** GitHub **stable** release [`v1.0.0`](https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.0) (binaries from `83bc8e71edf46a20986f2380309e3d74d0ff3ab9`). There is **no** PyPI, npm, or crates.io package. Windows ARM64 is experimental. Not SOC 2 / HIPAA / PCI certified. [`v1.0.0-rc.1`](https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.0-rc.1) is **superseded** because it shipped `jsonwebtoken` 9.3.1 ([GHSA-h395-gr6q-cpjc](https://github.com/advisories/GHSA-h395-gr6q-cpjc) / CVE-2026-25537). [`v1.0.0-rc.2`](https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.0-rc.2) remains published. Use v1.0.0 for new installs.
+**Status:** GitHub **stable** release [`v1.0.1`](https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.1) (tag `0de6528dd8f7f8ee64071332122db3bf0cfb8598`). Python [`goshikq-ai` 1.0.1](https://pypi.org/project/goshikq-ai/1.0.1/) and TypeScript [`@goshikq/sdk` 1.0.1](https://www.npmjs.com/package/@goshikq/sdk/v/1.0.1) are published. Rust crates are not on crates.io. Windows ARM64 is experimental. Not SOC 2 / HIPAA / PCI certified. [`v1.0.0`](https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.0) remains published. [`v1.0.0-rc.1`](https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.0-rc.1) is **superseded** because it shipped `jsonwebtoken` 9.3.1 ([GHSA-h395-gr6q-cpjc](https://github.com/advisories/GHSA-h395-gr6q-cpjc) / CVE-2026-25537). [`v1.0.0-rc.2`](https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.0-rc.2) remains published. Use v1.0.1 for new installs. The published 1.0.1 package files are immutable. Changes to this README do not change those artifacts.
 
 - Languages: Rust (runtime), Python 3.11+ (SDK), TypeScript (Studio + native SDK worker)
 - Runtime: `goshikq-server` on `http://127.0.0.1:7400`
@@ -25,26 +27,48 @@ Goshikq is an open-source AI agent framework with a Rust runtime for durable exe
 - Public website: [goshikavs.github.io/goshikq-agent-framework](https://goshikavs.github.io/goshikq-agent-framework/) ([`apps/website`](apps/website), Astro + Starlight) · `bun run website:build`
 - Maintainer: [goshikavs](https://github.com/goshikavs)
 
-## Quick start
+## Install
 
-The runtime and the SDK are different installs. The commands below download a pinned installer, check its SHA256, and install the published **v1.0.0** runtime. They do not clone this repository. Python `goshikq-ai` and TypeScript `@goshikq/sdk` are not registry packages yet. Details: [installation guide](docs/guides/installation.md), the [install page](https://goshikavs.github.io/goshikq-agent-framework/download/), and [GitHub Release v1.0.0](https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.0).
+The standalone runtime, the Python SDK, and the TypeScript SDK are three different installs. Installing an SDK does not download or start `goshikq-server`. Examples that call the runtime need that server already listening at `GOSHIKQ_RUNTIME_URL` (default `http://127.0.0.1:7400`). A finished run can print `COMPLETED` and still be unverified. `VERIFIED` requires a goal predicate that accepts authoritative state. Details: [installation guide](docs/guides/installation.md) and the [install page](https://goshikavs.github.io/goshikq-agent-framework/download/).
+
+### Python SDK
+
+```bash
+pip install goshikq-ai==1.0.1
+```
+
+Package: [goshikq-ai 1.0.1](https://pypi.org/project/goshikq-ai/1.0.1/). CPython 3.11–3.14. This installs the SDK only. After the runtime is healthy, save [`examples/quickstart/sdk_hello.py`](examples/quickstart/sdk_hello.py) outside the repository and run `python sdk_hello.py`. Expected: `verification:  VERIFIED`.
+
+### TypeScript / JavaScript SDK
+
+```bash
+npm install @goshikq/sdk@1.0.1
+```
+
+Package: [@goshikq/sdk 1.0.1](https://www.npmjs.com/package/@goshikq/sdk/v/1.0.1). ESM only. Node.js 20+. CommonJS `require()` is not supported. This installs the SDK only. After the runtime is healthy, save [`examples/quickstart/hello.mjs`](examples/quickstart/hello.mjs) and run `node hello.mjs`. Expected: `verification:  VERIFIED`.
+
+### Standalone runtime
+
+These commands download a pinned installer, check its SHA256, and install GitHub Release **v1.0.1**. They do not clone this repository and they do not install a language SDK. The pinned script defaults to v1.0.0 if no version is passed. The commands pass `v1.0.1`.
 
 Linux:
 
 ```bash
 curl -fsSL -o goshikq-install.sh https://raw.githubusercontent.com/goshikavs/goshikq-agent-framework/b830e15efa2f7bd05af0769739c6cab6feb40d97/scripts/install.sh
 echo "4630175aa8868d58b634df1043abdd0fae425d78c93326401d41e5ed5a752590  goshikq-install.sh" | sha256sum -c -
-sh goshikq-install.sh --version v1.0.0
+sh goshikq-install.sh --version v1.0.1
 ```
 
-macOS uses `shasum -a 256 -c -` instead of `sha256sum -c -`. Windows:
+Windows:
 
 ```powershell
 Invoke-WebRequest -Uri "https://raw.githubusercontent.com/goshikavs/goshikq-agent-framework/b830e15efa2f7bd05af0769739c6cab6feb40d97/scripts/install.ps1" -OutFile goshikq-install.ps1
 $actual = (Get-FileHash .\goshikq-install.ps1 -Algorithm SHA256).Hash.ToLower()
 if ($actual -ne "75fdf00099a9a464fff1e0d54495037cff2d1dc6046a035ad9df2b5ea5f1822f") { throw "SHA256 mismatch: $actual" }
-powershell -ExecutionPolicy Bypass -File .\goshikq-install.ps1 -Version v1.0.0
+powershell -ExecutionPolicy Bypass -File .\goshikq-install.ps1 -Version v1.0.1
 ```
+
+macOS uses the Linux download, then `shasum -a 256 -c -` instead of `sha256sum -c -`, then `sh goshikq-install.sh --version v1.0.1`.
 
 Use the PATH line the script prints.
 
@@ -52,20 +76,16 @@ Use the PATH line the script prints.
 goshikq --version
 ```
 
-Expected: `goshikq 1.0.0`.
+Expected: `goshikq 1.0.1`.
 
 ```bash
 DATABASE_URL=embedded GOSHIKQ_AUTH_MODE=none GOSHIKQ_BIND=127.0.0.1:7400 goshikq-server
 curl -fsS http://127.0.0.1:7400/health
 ```
 
-Windows PowerShell uses `$env:DATABASE_URL="embedded"`, `$env:GOSHIKQ_AUTH_MODE="none"`, `$env:GOSHIKQ_BIND="127.0.0.1:7400"`, then `goshikq-server`. Health should include `"version":"1.0.0"`. `GOSHIKQ_AUTH_MODE=none` is for this local process only.
+Windows PowerShell uses `$env:DATABASE_URL="embedded"`, `$env:GOSHIKQ_AUTH_MODE="none"`, `$env:GOSHIKQ_BIND="127.0.0.1:7400"`, then `goshikq-server`. Health should include `"version":"1.0.1"`. `GOSHIKQ_AUTH_MODE=none` is for this local process only.
 
-The installer writes `hello_agent.py` next to the binaries. After `/health` is ok, run the `python3` or `python` line it prints. Expected lines include `verification:  VERIFIED` and `evidence:      greetings-memory@1`. That example uses only the Python standard library.
-
-Python SDK: `goshikq-ai` is not on PyPI. After a wheel install, save [`examples/quickstart/sdk_hello.py`](examples/quickstart/sdk_hello.py) outside the repository and run `python sdk_hello.py`. Expected: `verification:  VERIFIED`.
-
-TypeScript SDK: `@goshikq/sdk` is not on npm. It is ESM only and needs Node.js 20+. After the package is installed, save [`examples/quickstart/hello.mjs`](examples/quickstart/hello.mjs) and run `node hello.mjs`. CommonJS `require()` is not supported. Expected: `verification:  VERIFIED`.
+The installer writes `hello_agent.py` next to the binaries. After `/health` is ok, run the `python3` or `python` line it prints. Expected lines include `verification:  VERIFIED` and `evidence:      greetings-memory@1`. That example uses only the Python standard library. It is not the `goshikq-ai` package.
 
 Troubleshooting: [`docs/troubleshooting.md`](docs/troubleshooting.md) and the [website troubleshooting page](https://goshikavs.github.io/goshikq-agent-framework/docs/troubleshooting/).
 
@@ -169,20 +189,20 @@ OTLP/HTTP (protobuf and JSON) ingestion is available. MCP tools are wrapped with
 
 ## Install the stable release
 
-These commands install the public stable release, `v1.0.0`, from GitHub Releases. The script picks the archive for the OS and CPU, checks `SHA256SUMS`, and extracts under the user profile. It does not need an administrator account. Unsupported CPU architectures stop with an error. Windows ARM64 is experimental.
+These commands install the public stable release, `v1.0.1`, from GitHub Releases. The script picks the archive for the OS and CPU, checks `SHA256SUMS`, and extracts under the user profile. It does not need an administrator account. Unsupported CPU architectures stop with an error. Windows ARM64 is experimental.
 
-Manual alternative: download the archive and `SHA256SUMS` from [the v1.0.0 release](https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.0), compare the checksum, and unzip it yourself.
+Manual alternative: download the archive and `SHA256SUMS` from [the v1.0.1 release](https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.1), compare the checksum, and unzip it yourself.
 
 Windows PowerShell, from a clone:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/install.ps1 -Version v1.0.0
+powershell -ExecutionPolicy Bypass -File scripts/install.ps1 -Version v1.0.1
 ```
 
 macOS and Linux, from a clone:
 
 ```bash
-sh scripts/install.sh --version v1.0.0
+sh scripts/install.sh --version v1.0.1
 ```
 
 The installer puts `goshikq` and `goshikq-server` on a user bin directory and prints the PATH line. It installs the **runtime and CLI**, not a language SDK.
@@ -191,13 +211,11 @@ The installer puts `goshikq` and `goshikq-server` on a user bin directory and pr
 
 What you install: the `goshikq-ai` package, which talks to a running `goshikq-server`. It does not contain the runtime.
 
-Verified command today, from a clone:
-
 ```bash
-python -m pip install -e sdk/python
+pip install goshikq-ai==1.0.1
 ```
 
-`pip install goshikq-ai` is **not** available. Package `1.0.1` is prepared and unpublished. Python support is CPython 3.11 through 3.14. The runtime must be reachable at `GOSHIKQ_RUNTIME_URL` (default `http://127.0.0.1:7400`).
+Package page: https://pypi.org/project/goshikq-ai/1.0.1/ . A clone can still use `python -m pip install -e sdk/python`. Python support is CPython 3.11 through 3.14. The runtime must be reachable at `GOSHIKQ_RUNTIME_URL` (default `http://127.0.0.1:7400`). The published 1.0.1 file does not change when this repository changes.
 
 ```python
 from goshikq_ai import Agent, Goal, Runtime
@@ -208,31 +226,29 @@ result = Runtime(agent).run_sync(Goal(description="Say hello"))
 print(result.status, result.verification_status)
 ```
 
-A goal is `VERIFIED` only when its predicate accepts an authoritative snapshot. A finished tool call is not that result. If import fails, install from `sdk/python` in this repository rather than from PyPI.
+A goal is `VERIFIED` only when its predicate accepts an authoritative snapshot. A finished tool call is not that result. `COMPLETED` without `VERIFIED` means the predicate did not accept the snapshot.
 
 ### TypeScript and JavaScript SDK
 
 What you install: `@goshikq/sdk`, an ESM package for Node.js 20+ and Bun. It is not a runtime.
 
-Verified command today, from a clone, after `bun install` inside `sdk/typescript`:
-
 ```bash
-cd sdk/typescript && bun install && bun run build
+npm install @goshikq/sdk@1.0.1
 ```
 
-`npm install @goshikq/sdk` is **not** available. Package `1.0.1` is prepared and unpublished. The package entry is ESM (`import`), with TypeScript declarations. CommonJS `require()` is not supported. A consumer that installs the packed tarball imports JavaScript directly:
+Package page: https://www.npmjs.com/package/@goshikq/sdk/v/1.0.1 . A clone can still run `cd sdk/typescript && bun install && bun run build`. The package entry is ESM (`import`), with TypeScript declarations. CommonJS `require()` is not supported. The published 1.0.1 tarball does not change when this repository changes. A consumer imports JavaScript directly:
 
 ```javascript
 import { Agent, Goal, Runtime, MockModel } from "@goshikq/sdk";
 ```
 
-Bun can run the same import. Both were tested from a clean project outside the repository on this branch. Point `GOSHIKQ_RUNTIME_URL` at the runtime before `Runtime.run`.
+Bun can run the same import. Point `GOSHIKQ_RUNTIME_URL` at the runtime before `Runtime.run`.
 
 ### Rust CLI
 
-What you install: the `goshikq` and `goshikq-server` binaries from the **v1.0.0** GitHub Release. The crates are not on crates.io. Internal crates set `publish = false` because they are path-linked workspace crates, not a supported external Rust library API.
+What you install: the `goshikq` and `goshikq-server` binaries from the **v1.0.1** GitHub Release. The crates are not on crates.io. Internal crates set `publish = false` because they are path-linked workspace crates, not a supported external Rust library API.
 
-Windows ARM64 is experimental. On the machine that prepared this branch, `scripts/install.ps1 -Version v1.0.0` installed `goshikq-1.0.0-windows-arm64.zip`, the SHA256 matched the published `SHA256SUMS` entry, and `goshikq --version` printed `goshikq 1.0.0`. Linux, macOS, and Windows x64 archives were not installed on that host. `scripts/install.sh` was not executed.
+Windows ARM64 is experimental. The v1.0.1 `SHA256SUMS` entry for `goshikq-1.0.1-windows-arm64.zip` is `211568f7303d3e044df8fcdc5847eb9eb727f771f58ec7feb2facf0d28fa5fb5`.
 
 ## Quickstart (no paid API keys)
 

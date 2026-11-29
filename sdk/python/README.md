@@ -4,9 +4,15 @@ Python SDK for [Goshikq](https://github.com/goshikavs/goshikq-agent-framework), 
 model-independent AI agent framework. The SDK declares agents, goals, and tool contracts; the
 Goshikq Rust runtime owns execution, policy enforcement, persistence, and verification.
 
-Status: package `1.0.1` is prepared in this branch and is **not on PyPI**. The published stable runtime remains GitHub Release `v1.0.0`. `v1.0.0-rc.1` is superseded due to its older JWT dependency. `v1.0.0-rc.2` remains published. Do not run `pip install goshikq-ai` until an owner publishes the package.
+Status: [`goshikq-ai` 1.0.1](https://pypi.org/project/goshikq-ai/1.0.1/) is published. The stable runtime is GitHub Release [`v1.0.1`](https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.1). `v1.0.0` remains published. `v1.0.0-rc.1` is superseded due to its older JWT dependency. `v1.0.0-rc.2` remains published. The published 1.0.1 artifact is immutable. Edits to this file do not change that PyPI release.
 
 ## Install
+
+```bash
+pip install goshikq-ai==1.0.1
+```
+
+This installs the SDK only. It does not install or start `goshikq-server`. A source checkout can still use:
 
 ```bash
 pip install -e ".[dev]"            # from sdk/python in the repo
@@ -14,7 +20,7 @@ pip install -e ".[openai]"         # optional provider adapters
 pip install -e ".[anthropic]"
 ```
 
-Requires a running Goshikq runtime (default `http://127.0.0.1:7400`, override with `GOSHIKQ_RUNTIME_URL`).
+Requires a running Goshikq runtime (default `http://127.0.0.1:7400`, override with `GOSHIKQ_RUNTIME_URL`). `COMPLETED` is not `VERIFIED` unless the goal predicate accepts authoritative state.
 
 ## Minimal example
 

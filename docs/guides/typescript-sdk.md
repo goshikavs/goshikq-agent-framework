@@ -12,7 +12,13 @@ The TypeScript SDK (`@goshikq/sdk`) defines agents, tools, goals, and a mock mod
 
 ## Install
 
-From the repository. This builds the package. It is not an npm install.
+The published package does not start the runtime. Node.js 20+ or Bun. ESM only.
+
+```bash
+npm install @goshikq/sdk@1.0.1
+```
+
+Package page: https://www.npmjs.com/package/@goshikq/sdk/v/1.0.1 . The published 1.0.1 tarball is immutable. From a clone:
 
 ```bash
 cd sdk/typescript

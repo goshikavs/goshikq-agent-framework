@@ -2,19 +2,23 @@
 
 TypeScript and JavaScript client for the Goshikq runtime.
 
-This package is **not on npm**. Version `1.0.1` is prepared for a later owner-approved publish. The stable runtime install remains GitHub Release `v1.0.0`.
+[`@goshikq/sdk` 1.0.1](https://www.npmjs.com/package/@goshikq/sdk/v/1.0.1) is published. The stable runtime install is GitHub Release [`v1.0.1`](https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.1). Use the version-specific npm page above. The published 1.0.1 tarball is immutable. Edits to this file do not change that npm release, including the README that was packed with it.
 
-The package is ESM (`"type": "module"`). Node.js 20 or newer can import it. CommonJS `require()` is not provided. Bun can import the same build.
+The package is ESM (`"type": "module"`). Node.js 20 or newer can import it. CommonJS `require()` is not provided. Bun can import the same build. Installing this package does not install or start `goshikq-server`.
 
-## Install from this repository
+## Install
+
+```bash
+npm install @goshikq/sdk@1.0.1
+```
+
+From this repository:
 
 ```bash
 cd sdk/typescript
 bun install
 bun run build
 ```
-
-A consumer outside the repo installs the packed tarball (`npm pack` or `bun pm pack`), not the package name `@goshikq/sdk`.
 
 ## Minimal example
 

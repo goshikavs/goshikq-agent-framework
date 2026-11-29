@@ -1,7 +1,7 @@
 {
   "name": "@goshikq/sdk",
   "version": "1.0.1",
-  "description": "TypeScript SDK for the Goshikq runtime. The package is prepared for npm and is not published.",
+  "description": "TypeScript SDK for the Goshikq runtime. ESM, Node.js 20 or newer. Installing this package does not start the runtime.",
   "license": "Apache-2.0",
   "type": "module",
   "main": "./dist/index.js",
