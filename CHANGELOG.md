@@ -1,8 +1,12 @@
 # Changelog
 
-## Unreleased — v1.0.1 distribution preparation
+## v1.0.1 — published runtime and SDKs
 
-Not published. The stable GitHub Release remains v1.0.0. Python `goshikq-ai` 1.0.1 and TypeScript `@goshikq/sdk` 1.0.1 are prepared for registry publication and are not on PyPI or npm. Rust crates stay `publish = false`. The install page and README quick start use the v1.0.0 installer. `install-smoke.yml` runs that installer on GitHub-hosted runners. Trusted-publishing workflows stay manual and refuse an existing version.
+GitHub Release: https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.1  
+Tag target: `0de6528dd8f7f8ee64071332122db3bf0cfb8598`.  
+Python: https://pypi.org/project/goshikq-ai/1.0.1/ (`pip install goshikq-ai==1.0.1`).  
+TypeScript: https://www.npmjs.com/package/@goshikq/sdk/v/1.0.1 (`npm install @goshikq/sdk@1.0.1`).  
+Rust crates stay `publish = false`. `v1.0.0` remains published. An SDK install does not start the runtime. `COMPLETED` is not `VERIFIED` unless the goal predicate accepts authoritative state. The published 1.0.1 registry artifacts are immutable.
 
 ## v1.0.0 — stable GitHub Release (2026-11-26)
 

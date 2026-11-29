@@ -6,11 +6,10 @@ This policy applies to the v1.0 line. It is not a promise that every future mino
 
 | Piece | Identifier | Must match the runtime number? |
 |---|---|---|
-| Published GitHub Release | `v1.0.0` | Installers download this archive. Its CLI and `/health` report `1.0.0` |
-| Workspace source for the next release build | `1.0.1` | `goshikq --version` and `/health` use `CARGO_PKG_VERSION`. A tag named v1.0.1 built from this source reports `1.0.1` |
+| Published GitHub Release | `v1.0.1` | Installers download this archive when invoked with `--version v1.0.1` or `-Version v1.0.1`. Its CLI and `/health` report `1.0.1`. `v1.0.0` remains published. |
 | Protocol `SCHEMA_VERSION` | `1.0` | Unchanged. SDK 1.0.1 may talk to runtime 1.0.0 and 1.0.1 |
-| Python `goshikq-ai` | `1.0.1` prepared, unpublished | No numerical match with the runtime is required |
-| TypeScript `@goshikq/sdk` | `1.0.1` prepared, unpublished | Same as Python. ESM only. Node.js 20+ |
+| Python `goshikq-ai` | `1.0.1` on PyPI | No numerical match with the runtime is required. `pip install goshikq-ai==1.0.1` does not start the server. |
+| TypeScript `@goshikq/sdk` | `1.0.1` on npm | Same as Python. ESM only. Node.js 20+. Use https://www.npmjs.com/package/@goshikq/sdk/v/1.0.1 . |
 | Rust crates | workspace `1.0.1`, `publish = false` | Not a published library |
 
 Patch releases of an SDK may add packaging, docs, and compatible bug fixes. They must not remove or rename public SDK exports that v1.0.0 examples use (`Agent`, `Goal`, `Runtime`, `tool` / `defineTool`, goal verification fields).

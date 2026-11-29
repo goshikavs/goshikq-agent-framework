@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-const RELEASE = "https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.0";
-const ASSETS = "https://github.com/goshikavs/goshikq-agent-framework/releases/download/v1.0.0";
+const RELEASE = "https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.1";
+const ASSETS = "https://github.com/goshikavs/goshikq-agent-framework/releases/download/v1.0.1";
 
 test.describe("Goshikq website", () => {
   test("homepage has Goshikq branding and no Axiom chrome", async ({ page }) => {
@@ -27,7 +27,7 @@ test.describe("Goshikq website", () => {
     expect(html).not.toMatch(/google-site-verification/i);
   });
 
-  test("download identifies the stable GitHub release and unpublished registries", async ({ page }) => {
+  test("download identifies the stable GitHub release and published SDKs", async ({ page }) => {
     await page.goto("/download/");
     await expect(page.getByText(/stable GitHub Release/i).first()).toBeVisible();
     await expect(page.getByText(/Windows ARM64 is experimental/i).first()).toBeVisible();
@@ -39,53 +39,80 @@ test.describe("Goshikq website", () => {
       "href",
       "https://github.com/goshikavs/goshikq-agent-framework/archive/refs/heads/main.zip",
     );
-    await expect(page.locator('a[href*="/releases/download/v1.0.0/"]')).not.toHaveCount(0);
+    await expect(page.locator('a[href*="/releases/download/v1.0.1/"]')).not.toHaveCount(0);
+    await expect(page.locator('a[href*="/releases/download/v1.0.0/"]')).toHaveCount(0);
     await expect(page.locator('a[href*="/releases/download/v1.0.0-rc.2/"]')).toHaveCount(0);
     await expect(page.locator('a[href*="/releases/download/v1.0.0-rc.1/"]')).toHaveCount(0);
-    await expect(page.locator('a[href*="pypi.org/project"]')).toHaveCount(0);
+    await expect(page.locator('a[href="https://pypi.org/project/goshikq-ai/1.0.1/"]')).not.toHaveCount(0);
+    await expect(page.locator('a[href="https://www.npmjs.com/package/@goshikq/sdk/v/1.0.1"]')).not.toHaveCount(0);
     await expect(page.locator('a[href*="crates.io"]')).toHaveCount(0);
   });
 
   test("install tabs, copy, and keyboard selection", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto("/");
+    const order = await page.locator(".install-tabs input").evaluateAll((els) =>
+      els.map((el) => (el as HTMLInputElement).labels?.[0]?.textContent?.trim() ?? ""),
+    );
+    expect(order).toEqual(["Python", "TypeScript / JavaScript", "Linux", "Windows", "macOS"]);
     const linux = page.getByRole("radio", { name: "Linux" });
     const macos = page.getByRole("radio", { name: "macOS" });
     const windows = page.getByRole("radio", { name: "Windows" });
     const python = page.getByRole("radio", { name: "Python" });
     const typescript = page.getByRole("radio", { name: "TypeScript / JavaScript" });
-    await expect(linux).toBeChecked();
-    await expect(page.getByText("sh goshikq-install.sh --version v1.0.0").first()).toBeVisible();
-    await linux.focus();
+    await expect(python).toBeChecked();
+    await expect(page.getByText("pip install goshikq-ai==1.0.1").first()).toBeVisible();
+    const pythonCopy = page.locator(".panel-python [data-copy]").first();
+    await pythonCopy.click();
+    await expect(pythonCopy).toHaveText("Copied");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("pip install goshikq-ai==1.0.1");
+    await python.focus();
     await page.keyboard.press("ArrowDown");
-    await expect(macos).toBeChecked();
+    await expect(typescript).toBeChecked();
+    await expect(page.getByText("npm install @goshikq/sdk@1.0.1").first()).toBeVisible();
+    await expect(page.getByText("pip install goshikq-ai==1.0.1").first()).toBeHidden();
+    const typescriptCopy = page.locator(".panel-typescript [data-copy]").first();
+    await typescriptCopy.click();
+    await expect(typescriptCopy).toHaveText("Copied");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("npm install @goshikq/sdk@1.0.1");
     await windows.check();
-    await expect(page.getByText("goshikq-install.ps1 -Version v1.0.0").first()).toBeVisible();
-    await expect(page.getByText("sh goshikq-install.sh --version v1.0.0").first()).toBeHidden();
-    await python.check();
-    await expect(page.getByText("Save the program below as sdk_hello.py").first()).toBeVisible();
-    await typescript.check();
-    await expect(page.getByText("node hello.mjs").first()).toBeVisible();
-    await expect(page.getByText("Save the program below as sdk_hello.py").first()).toBeHidden();
+    await expect(page.getByText("goshikq-install.ps1 -Version v1.0.1").first()).toBeVisible();
+    await expect(page.getByText("npm install @goshikq/sdk@1.0.1").first()).toBeHidden();
+    const windowsCopy = page.locator(".panel-windows [data-copy]").first();
+    await windowsCopy.click();
+    await expect(windowsCopy).toHaveText("Copied");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+      "goshikq-install.ps1 -Version v1.0.1",
+    );
+    await linux.check();
+    await expect(page.getByText("sh goshikq-install.sh --version v1.0.1").first()).toBeVisible();
+    const linuxCopy = page.locator(".panel-linux [data-copy]").first();
+    await linuxCopy.click();
+    await expect(linuxCopy).toHaveText("Copied");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+      "sh goshikq-install.sh --version v1.0.1",
+    );
+    await macos.check();
+    const macosCopy = page.locator(".panel-macos [data-copy]").first();
+    await macosCopy.click();
+    await expect(macosCopy).toHaveText("Copied");
+    const macosCopied = await page.evaluate(() => navigator.clipboard.readText());
+    expect(macosCopied).toContain("shasum -a 256 -c -");
+    expect(macosCopied).toContain("sh goshikq-install.sh --version v1.0.1");
     const body = await page.locator("body").innerText();
-    expect(body).not.toMatch(/pip install goshikq-ai/);
-    expect(body).not.toMatch(/npm install @goshikq\/sdk/);
-    await page.getByRole("radio", { name: "Linux" }).check();
-    const copy = page.locator(".panel-linux [data-copy]").first();
-    await copy.click();
-    await expect(copy).toHaveText("Copied");
-    const copied = await page.evaluate(() => navigator.clipboard.readText());
-    expect(copied).toContain("sh goshikq-install.sh --version v1.0.0");
+    expect(body).not.toMatch(/does not work yet/);
+    expect(body).not.toMatch(/not on npm/);
+    expect(body).not.toMatch(/not on PyPI/);
   });
 
   test("published stable download links resolve", async ({ request, page }) => {
     test.setTimeout(90_000);
     await page.goto("/download/");
-    const hrefs = await page.locator('a[href*="/releases/download/v1.0.0/"]').evaluateAll((els) =>
+    const hrefs = await page.locator('a[href*="/releases/download/v1.0.1/"]').evaluateAll((els) =>
       els.map((el) => (el as HTMLAnchorElement).href),
     );
     expect(hrefs.length).toBeGreaterThan(5);
-    expect(hrefs.every((h) => h.includes("/releases/download/v1.0.0/"))).toBeTruthy();
+    expect(hrefs.every((h) => h.includes("/releases/download/v1.0.1/"))).toBeTruthy();
     let body = "";
     let last = "no response";
     for (let attempt = 0; attempt < 3; attempt += 1) {
@@ -101,10 +128,10 @@ test.describe("Goshikq website", () => {
       }
     }
     expect(body, `published SHA256SUMS was not readable: ${last}`).toMatch(
-      /goshikq-1\.0\.0-linux-amd64\.tar\.gz/,
+      /goshikq-1\.0\.1-linux-amd64\.tar\.gz/,
     );
-    expect(body).toMatch(/goshikq-1\.0\.0-windows-arm64\.zip/);
-    expect(body).toMatch(/40ecd97e8bb1cab931b718b78be5bdc6cd26e6021a5ef1a1d275f4ca98cf1da9/);
+    expect(body).toMatch(/goshikq-1\.0\.1-windows-arm64\.zip/);
+    expect(body).toMatch(/71fab88cd1dc944cd8ca43e9ed91f4340cf7a112101ca5def5c4d9335e638bae/);
   });
 
   test("docs landing and search UI exist", async ({ page }) => {
@@ -131,8 +158,8 @@ test.describe("Goshikq website", () => {
     expect(html).not.toMatch(/Alpha software/i);
     expect(html).not.toMatch(/google-site-verification/i);
     const body = await page.locator("body").innerText();
-    expect(body).toMatch(/Stable 1\.0\.0/);
-    expect(body).toMatch(/Stable v1\.0\.0 is the GitHub Release/);
+    expect(body).toMatch(/Stable 1\.0\.1/);
+    expect(body).toMatch(/Stable v1\.0\.1 is the GitHub Release/);
     expect(body).not.toMatch(/v1\.0 is not ready/);
   });
 

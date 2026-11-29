@@ -4,27 +4,27 @@ import InstallJourney from "../components/InstallJourney.astro";
 import { SITE } from "../lib/site";
 
 const archives = [
-  { platform: "Linux AMD64", file: "goshikq-1.0.0-linux-amd64.tar.gz", sha256: "40ecd97e8bb1cab931b718b78be5bdc6cd26e6021a5ef1a1d275f4ca98cf1da9", experimental: false },
-  { platform: "Linux ARM64", file: "goshikq-1.0.0-linux-arm64.tar.gz", sha256: "4fe8798dde81b013edbae659b38865ce5bfbc8de3f761e15b0ffad58aed8fd49", experimental: false },
-  { platform: "macOS Intel", file: "goshikq-1.0.0-macos-amd64.tar.gz", sha256: "6900504350b5ee9848729b3371a11af00d5a9733d68c39635322006c14be1f1c", experimental: false },
-  { platform: "macOS Apple Silicon", file: "goshikq-1.0.0-macos-arm64.tar.gz", sha256: "459d2044f28d076f167ead1e58077027b207f1a4bda2112caf235614c52ecdc4", experimental: false },
-  { platform: "Windows AMD64", file: "goshikq-1.0.0-windows-amd64.zip", sha256: "526f0c19594112446a0d8c6d531216501a0ad81d55b26fb7e93ac80d228dd907", experimental: false },
-  { platform: "Windows ARM64", file: "goshikq-1.0.0-windows-arm64.zip", sha256: "4107cd9ef42a3f5fb51bd86a09ccba4cbde157c8f60c4858cb695f23123814ea", experimental: true },
+  { platform: "Linux AMD64", file: "goshikq-1.0.1-linux-amd64.tar.gz", sha256: "71fab88cd1dc944cd8ca43e9ed91f4340cf7a112101ca5def5c4d9335e638bae", experimental: false },
+  { platform: "Linux ARM64", file: "goshikq-1.0.1-linux-arm64.tar.gz", sha256: "e767393b5a6b22bfeda3d2ddd7210371e4f6a769c69adf3ece4ac72996e54c5f", experimental: false },
+  { platform: "macOS Intel", file: "goshikq-1.0.1-macos-amd64.tar.gz", sha256: "3cb7b7609f02acff79330711f78aba7b5500befa058fc92d3cf5be3cbd5f566b", experimental: false },
+  { platform: "macOS Apple Silicon", file: "goshikq-1.0.1-macos-arm64.tar.gz", sha256: "99f8f48121351b5bfe95a051aa68dfcc69d1874493d6c54a710ba4564b69a199", experimental: false },
+  { platform: "Windows AMD64", file: "goshikq-1.0.1-windows-amd64.zip", sha256: "63aeedf505f592f1c3bbcbbbc4a61c2880403a53f07301ddd475a22d50c551c8", experimental: false },
+  { platform: "Windows ARM64", file: "goshikq-1.0.1-windows-arm64.zip", sha256: "211568f7303d3e044df8fcdc5847eb9eb727f771f58ec7feb2facf0d28fa5fb5", experimental: true },
 ];
 ---
-<Marketing title="Install Goshikq v1.0.0" description="Download the Goshikq v1.0.0 GitHub Release or install the Python and TypeScript SDKs from source." path="/download/">
+<Marketing title="Install Goshikq v1.0.1" description="Install Goshikq v1.0.1: the Python SDK, the TypeScript SDK, or the standalone runtime." path="/download/">
   <section class="hero wrap prose">
     <p class="kicker">Install</p>
-    <h1>Install Goshikq v1.0.0</h1>
-    <p class="lede"><strong>This is the stable GitHub Release <a href={SITE.githubPrerelease}><code>v1.0.0</code></a>.</strong> <code>v1.0.0-rc.1</code> is superseded because it shipped <code>jsonwebtoken</code> 9.3.1 (GHSA-h395-gr6q-cpjc / CVE-2026-25537). <code>v1.0.0-rc.2</code> remains published. There is no PyPI, npm, or crates.io package. Python <code>{SITE.pythonPackage}=={SITE.pythonVersion}</code> and TypeScript <code>{SITE.tsPackage}@{SITE.tsVersion}</code> install from source.</p>
+    <h1>Install Goshikq v1.0.1</h1>
+    <p class="lede"><strong>This is the stable GitHub Release <a href={SITE.githubPrerelease}><code>v1.0.1</code></a>.</strong> Python <a href="https://pypi.org/project/goshikq-ai/1.0.1/"><code>{SITE.pythonPackage}=={SITE.pythonVersion}</code></a> and TypeScript <a href="https://www.npmjs.com/package/@goshikq/sdk/v/1.0.1"><code>{SITE.tsPackage}@{SITE.tsVersion}</code></a> are published. Rust crates are not on crates.io. <code>v1.0.0</code> remains published. <code>v1.0.0-rc.1</code> is superseded because it shipped <code>jsonwebtoken</code> 9.3.1 (GHSA-h395-gr6q-cpjc / CVE-2026-25537). <code>v1.0.0-rc.2</code> remains published.</p>
     <p><a class="btn btn-primary" href={SITE.githubPrerelease}>Open the GitHub release</a></p>
     <h2>Install, then run an agent</h2>
-    <p>Choose one tab. Operating-system tabs install the v1.0.0 runtime. Language tabs install an SDK that talks to that runtime. Registry commands are omitted because those packages are not published. The switch that turns them on is <a href={`${SITE.github}/blob/main/docs/release/v1.0.1-publication-switch.md`}>the publication checklist</a>.</p>
+    <p>Choose one tab. Python is selected by default. Language tabs install an SDK and do not start <code>goshikq-server</code>. Operating-system tabs install the v1.0.1 runtime. <code>COMPLETED</code> is not <code>VERIFIED</code> unless the goal predicate accepts authoritative state.</p>
     <InstallJourney />
     <h2>Native archives</h2>
-    <p>Binaries were built from commit <code>83bc8e71edf46a20986f2380309e3d74d0ff3ab9</code>. After download, verify:</p>
+    <p>The <code>v1.0.1</code> tag points at commit <code>0de6528dd8f7f8ee64071332122db3bf0cfb8598</code>. After download, verify:</p>
     <pre class="install"><code>sha256sum -c SHA256SUMS</code></pre>
-    <p><a href={`${SITE.githubPrereleaseAssets}/SHA256SUMS`}>SHA256SUMS</a> · <a href={`${SITE.githubPrereleaseAssets}/goshikq-1.0.0.spdx.json`}>SPDX SBOM</a> · <a href={`${SITE.githubPrereleaseAssets}/license-inventory.md`}>License inventory</a> · <a href={`${SITE.githubPrereleaseAssets}/artifact-manifest.json`}>Provenance manifest</a> · <a href={SITE.githubPrerelease}>Release notes</a></p>
+    <p><a href={`${SITE.githubPrereleaseAssets}/SHA256SUMS`}>SHA256SUMS</a> · <a href={`${SITE.githubPrereleaseAssets}/goshikq-1.0.1.spdx.json`}>SPDX SBOM</a> · <a href={`${SITE.githubPrereleaseAssets}/license-inventory.md`}>License inventory</a> · <a href={`${SITE.githubPrereleaseAssets}/artifact-manifest.json`}>Provenance manifest</a> · <a href={SITE.githubPrerelease}>Release notes</a></p>
     <p>Per-platform provenance files on the same release are named <code>provenance-linux-amd64.json</code>, <code>provenance-linux-arm64.json</code>, <code>provenance-macos-amd64.json</code>, <code>provenance-macos-arm64.json</code>, <code>provenance-windows-amd64.json</code>, and <code>provenance-windows-arm64.json</code>.</p>
     <table>
       <thead>
@@ -45,16 +45,18 @@ const archives = [
     <pre class="install"><code>git clone {SITE.githubGit}</code></pre>
     <p><a href={SITE.github}>Open the repository</a></p>
     <h2>Development snapshot ZIP</h2>
-    <p>This is the <code>main</code> branch. The immutable release tag is <code>v1.0.0</code>.</p>
+    <p>This is the <code>main</code> branch. The immutable release tag is <code>v1.0.1</code>. <code>v1.0.0</code> remains published.</p>
     <p><a class="btn btn-secondary" href={SITE.zipMain}>Download main.zip</a></p>
     <h2>Python</h2>
-    <p>Package name <code>{SITE.pythonPackage}</code> version <code>{SITE.pythonVersion}</code> is built locally. It is not on PyPI.</p>
-    <pre class="install"><code>python -m pip install -e sdk/python
+    <p>Published package <a href="https://pypi.org/project/goshikq-ai/1.0.1/"><code>{SITE.pythonPackage}=={SITE.pythonVersion}</code></a>. That install does not start the runtime. A source checkout can still use the editable install below.</p>
+    <pre class="install"><code>pip install goshikq-ai==1.0.1
+# from a clone: python -m pip install -e sdk/python
 # extras (experimental providers): pip install -e "sdk/python[openai]" </code></pre>
     <h2>TypeScript / Bun</h2>
-    <p><code>{SITE.tsPackage}@{SITE.tsVersion}</code> is not on npm. From the repo root:</p>
-    <pre class="install"><code>bun install
-bun --filter @goshikq/sdk test</code></pre>
+    <p>Published package <a href="https://www.npmjs.com/package/@goshikq/sdk/v/1.0.1"><code>{SITE.tsPackage}@{SITE.tsVersion}</code></a>. That install does not start the runtime. Editing this repository does not change the already published 1.0.1 tarball. From a clone:</p>
+    <pre class="install"><code>npm install @goshikq/sdk@1.0.1
+# from a clone: bun install
+# bun --filter @goshikq/sdk test</code></pre>
     <h2>Rust runtime from source</h2>
     <pre class="install"><code>cargo run -p goshikq-server
 # or: cargo build -p goshikq-server --release</code></pre>

@@ -2,7 +2,7 @@
 
 Labels: **IMPLEMENTED_AND_TESTED**, **IMPLEMENTED_UNTESTED**, **PARTIAL**, **PLANNED**, **BLOCKED**.
 
-Current public status: GitHub stable release `v1.0.0`. Claims require code plus a passing test or a live run recorded in `docs/IMPLEMENTATION_STATUS.md` / `docs/milestones/`. Historical inventory date: 2026-10-30 (**v0.9.1**).
+Current public status: GitHub stable release `v1.0.1`, PyPI `goshikq-ai` 1.0.1, and npm `@goshikq/sdk` 1.0.1. Rust crates are not on crates.io. Claims require code plus a passing test or a live run recorded in `docs/IMPLEMENTATION_STATUS.md` / `docs/milestones/`. Historical inventory date: 2026-10-30 (**v0.9.1**). The table below is that historical inventory.
 
 | Area | Feature | Status | Notes |
 |---|---|---|---|

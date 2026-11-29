@@ -14,7 +14,7 @@ const capabilities = [
   { title: "Human approval", status: "Available", href: "/docs/human-approval/", body: "Runtime gates plus a Studio queue. Insurance payouts wait; mutated policy versions cannot ride an old approval." },
   { title: "Workflows", status: "Available", href: "/docs/workflows/", body: "Versioned graphs executed by Rust. Studio’s React Flow editor does not schedule work." },
   { title: "Observability", status: "Available", href: "/docs/studio/", body: "Persisted events, SSE, traces, replay (GET-only), comparison, and failure analysis in Studio." },
-  { title: "Python and TypeScript SDKs", status: "Available", href: "/docs/python-sdk/", body: "Agents, tools, goals, and workers. Install from source; PyPI and npm are unpublished." },
+  { title: "Python and TypeScript SDKs", status: "Available", href: "/docs/python-sdk/", body: "Agents, tools, goals, and workers. pip install goshikq-ai==1.0.1 and npm install @goshikq/sdk@1.0.1. An SDK does not start the runtime." },
   { title: "Integrations", status: "Mixed", href: "/docs/integrations/mcp/", body: "MCP stdio allowlists, A2A JSON-RPC, OTLP ingest. LangGraph traces stay UNVERIFIED. Temporal is planned." },
   { title: "Goshikq Studio", status: "Available", href: "/studio/", body: "Developer console for executions. Tools/Goals/Evaluations remain labeled soon." },
 ];
@@ -26,7 +26,7 @@ const capabilities = [
     <p class="lede">{SITE.description}</p>
     <div class="cta-row">
       <a class="btn btn-primary" href={withBase("/quickstart/")}>Get started</a>
-      <a class="btn btn-secondary" href={SITE.githubPrerelease}>v1.0.0 release</a>
+      <a class="btn btn-secondary" href={SITE.githubPrerelease}>v1.0.1 release</a>
       <a class="btn btn-ghost" href={SITE.github}>View on GitHub</a>
     </div>
     <p><a href={withBase("/#install")}>Install Goshikq {SITE.version}</a></p>
@@ -41,7 +41,7 @@ const capabilities = [
   <section class="section" id="install">
     <div class="wrap">
       <h2>Install Goshikq</h2>
-      <p class="lede">Stable runtime: GitHub Release v1.0.0. Choose an operating system to install the runtime without cloning the repository, or a language to install an SDK. The SDK is a separate install and talks to that runtime. PyPI and npm packages are not available.</p>
+      <p class="lede">Stable release: GitHub Release v1.0.1, PyPI <code>goshikq-ai</code> 1.0.1, and npm <code>@goshikq/sdk</code> 1.0.1. Python is selected first. An SDK install does not start <code>goshikq-server</code>. The runtime is a separate install. <code>COMPLETED</code> is not <code>VERIFIED</code> unless the goal predicate accepts authoritative state.</p>
       <InstallJourney />
       <p><a class="btn btn-primary" href={withBase("/download/")}>All install options</a> <a class="btn btn-secondary" href={withBase("/docs/installation/")}>Installation guide</a> <a href={withBase("/docs/troubleshooting/")}>Troubleshooting</a></p>
     </div>
@@ -103,7 +103,7 @@ const capabilities = [
       <div class="grid">
         <article class="card"><h3><a href={SITE.github}>Source</a></h3><p>Apache 2.0 monorepo. Rust runtime, Python and TypeScript SDKs, Next.js Studio.</p></article>
         <article class="card"><h3><a href={SITE.ciUrl}>CI</a></h3><p>GitHub Actions on main: rust, SDKs, Studio, Playwright, integration, docker-smoke, security scans.</p></article>
-        <article class="card"><h3><a href={withBase("/docs/status/")}>Limitations</a></h3><p>No SOC 2 / HIPAA / PCI claim. No published PyPI, npm, or crates.io package. Stable v1.0.0 is the GitHub Release. Windows ARM64 is experimental.</p></article>
+        <article class="card"><h3><a href={withBase("/docs/status/")}>Limitations</a></h3><p>No SOC 2 / HIPAA / PCI claim. Rust crates are not on crates.io. Stable v1.0.1 is the GitHub Release, PyPI package, and npm package. Windows ARM64 is experimental.</p></article>
       </div>
     </div>
   </section>

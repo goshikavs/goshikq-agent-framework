@@ -1,9 +1,15 @@
 ---
 title: Python SDK
-description: Install and use the unpublished goshikq-ai Python SDK from source.
+description: Install and use the published goshikq-ai 1.0.1 Python SDK.
 ---
 
-The Python package in this tree is `goshikq-ai` 1.0.1. It is **not published to PyPI**. Install from source. It talks to the [`v1.0.0`](https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.0) runtime. A 1.0.x SDK may use a 1.0.x runtime while the protocol schema stays `1.0`. `v1.0.0-rc.1` is superseded due to its older JWT dependency. `v1.0.0-rc.2` remains published.
+The published Python package is [`goshikq-ai` 1.0.1](https://pypi.org/project/goshikq-ai/1.0.1/). It talks to a running Goshikq runtime. It does not start `goshikq-server`. The current runtime release is [`v1.0.1`](https://github.com/goshikavs/goshikq-agent-framework/releases/tag/v1.0.1). A 1.0.x SDK may use a 1.0.x runtime while the protocol schema stays `1.0`. `v1.0.0` remains published. `v1.0.0-rc.1` is superseded due to its older JWT dependency. `v1.0.0-rc.2` remains published. The published 1.0.1 artifact is immutable.
+
+```bash
+pip install goshikq-ai==1.0.1
+```
+
+From a clone:
 
 ```bash
 python -m pip install -e sdk/python
