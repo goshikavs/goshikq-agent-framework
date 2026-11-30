@@ -30,7 +30,7 @@ This archive is version **{version}**. It is not a GitHub Release until the owne
 - `NOTICE` — third-party attribution pointer
 - `INSTALL.md` — this file
 
-SDKs are not inside this archive. Install Python `goshikq-ai` and TypeScript `@goshikq/sdk` from a built wheel/tarball or from source. They are not on PyPI or npm until the owner publishes them.
+SDKs are not inside this archive. Install the published packages with `pip install goshikq-ai==1.0.1` and `npm install @goshikq/sdk@1.0.1`. An SDK install does not start the runtime in this archive.
 
 ## Start (development)
 

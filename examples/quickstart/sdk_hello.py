@@ -1,6 +1,6 @@
 """Standalone Python SDK example. Run it from any directory after the package is installed.
 
-The package is not on PyPI yet. Install a built wheel, then run this file.
+Install the published package with pip install goshikq-ai==1.0.1.
 The runtime must already be healthy at GOSHIKQ_RUNTIME_URL (default http://127.0.0.1:7400).
 No paid model key is required.
 """

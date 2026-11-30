@@ -8,7 +8,7 @@
     "prepare:content": "node scripts/prepare.mjs",
     "dev": "node scripts/prepare.mjs && astro dev --host 127.0.0.1 --port 4321",
     "start": "node scripts/prepare.mjs && astro dev --host 127.0.0.1 --port 4321",
-    "build": "node scripts/prepare.mjs && astro build",
+    "build": "node scripts/prepare.mjs && astro build && node scripts/assert_published_sdk_copy.mjs",
     "preview": "astro preview --host 127.0.0.1 --port 4321",
     "check": "node scripts/prepare.mjs && astro check",
     "test:e2e": "playwright test",

@@ -63,7 +63,7 @@ print('imports-ok', goshikq_ai.__version__)
         assert upgraded.returncode == 0, upgraded.stdout + upgraded.stderr
         audited = _run([str(py), "-m", "pip", "install", "pip-audit"], cwd=work, timeout=180)
         assert audited.returncode == 0, audited.stdout + audited.stderr
-        # goshikq-ai is not on PyPI yet, so audit the installed third-party dependencies.
+        # Audit third-party dependencies of this locally built wheel. Leave goshikq-ai itself out of that list.
         freeze = _run([str(py), "-m", "pip", "freeze"], cwd=work)
         assert freeze.returncode == 0, freeze.stdout + freeze.stderr
         reqs = work / "third-party.txt"
